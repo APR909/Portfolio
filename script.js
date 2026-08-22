@@ -85,6 +85,7 @@ const translations = {
     "projects.p2.title": "Visualizador y editor de música",
     "projects.p2.desc": "Una aplicación para visualizar audio en tiempo real y experimentar con edición de sonido. Proyecto personal para aprender procesamiento de audio desde cero.",
     "projects.p2.tag1": "Procesamiento de audio",
+    "projects.p2.link": "Probar prototipo →",
 
     "projects.p3.title": "Prop Hunt",
     "projects.p3.desc": "Un escondite visto desde arriba: te disfrazas de un objeto de la sala para camuflarte entre los muebles reales, mientras alguien más intenta encontrarte.",
@@ -187,6 +188,7 @@ const translations = {
     "projects.p2.title": "Music visualizer & editor",
     "projects.p2.desc": "An app to visualize audio in real time and experiment with sound editing. A personal project to learn audio processing from scratch.",
     "projects.p2.tag1": "Audio processing",
+    "projects.p2.link": "Try the prototype →",
 
     "projects.p3.title": "Prop Hunt",
     "projects.p3.desc": "A top-down hide-and-seek: disguise yourself as an object in the room to blend in with the real furniture, while someone else tries to find you.",
