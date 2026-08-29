@@ -99,6 +99,11 @@ const translations = {
     "projects.p4.tag1": "Web Audio",
     "projects.p4.link": "Probar prototipo →",
 
+    "projects.p5.title": "Editor de Vídeo",
+    "projects.p5.desc": "Un editor de vídeo que funciona entero en el navegador: importa varios clips, recórtalos, añade rótulos de texto y filtros de color, y exporta un vídeo nuevo — nada se sube a ningún servidor.",
+    "projects.p5.tag1": "Edición multiclip",
+    "projects.p5.link": "Probar prototipo →",
+
     "contact.eyebrow": "// contacto",
     "contact.title": "Hablemos",
     "contact.lead": "¿Tienes una oportunidad, un proyecto o simplemente quieres saludar? Escríbeme.",
@@ -203,6 +208,11 @@ const translations = {
     "projects.p4.desc": "An infernal Duck Hunt: shoot down flying demons before they escape, with harder rounds and limited ammo.",
     "projects.p4.tag1": "Web Audio",
     "projects.p4.link": "Try the prototype →",
+
+    "projects.p5.title": "Video Editor",
+    "projects.p5.desc": "A video editor that runs entirely in the browser: import multiple clips, trim them, add text overlays and color filters, and export a new video — nothing gets uploaded to any server.",
+    "projects.p5.tag1": "Multi-clip editing",
+    "projects.p5.link": "Try the prototype →",
 
     "contact.eyebrow": "// contact",
     "contact.title": "Let's talk",
