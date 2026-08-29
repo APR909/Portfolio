@@ -23,7 +23,9 @@ const translations = {
 
     "about.eyebrow": "// sobre mí",
     "about.title": "De redes a mundos virtuales",
-    "about.body": "Técnico de sistemas y redes con formación adicional en desarrollo de videojuegos 3D. Me muevo con la misma soltura supervisando una red nacional de fibra que programando un proyecto en Unity o Unreal Engine. Honestidad, compañerismo y ganas de seguir aprendiendo, siempre.",
+    "about.body": "Técnico de sistemas y redes con formación adicional en desarrollo de videojuegos 3D. Me muevo con la misma soltura supervisando una red nacional de fibra que programando un proyecto en Unity o Unreal Engine. Honestidad, compañerismo y ganas de seguir aprendiendo, siempre. La misma disciplina que exige mantener una red sin caídas es la que aplico depurando un juego hasta que no falle.",
+    "about.gh_label": "// actividad en GitHub",
+    "about.gh_fallback": "No se ha podido cargar el gráfico de GitHub ahora mismo.",
 
     "skills.eyebrow": "// habilidades",
     "skills.title": "Lo que sé manejar",
@@ -126,7 +128,9 @@ const translations = {
 
     "about.eyebrow": "// about me",
     "about.title": "From networks to virtual worlds",
-    "about.body": "Systems and network technician with additional training in 3D game development. I move just as comfortably supervising a national fiber network as I do building a project in Unity or Unreal Engine. Honesty, camaraderie, and a constant drive to keep learning.",
+    "about.body": "Systems and network technician with additional training in 3D game development. I move just as comfortably supervising a national fiber network as I do building a project in Unity or Unreal Engine. Honesty, camaraderie, and a constant drive to keep learning. The same discipline it takes to keep a network from going down is what I bring to debugging a game until it doesn't break.",
+    "about.gh_label": "// GitHub activity",
+    "about.gh_fallback": "Couldn't load the GitHub chart right now.",
 
     "skills.eyebrow": "// skills",
     "skills.title": "What I work with",
@@ -272,6 +276,33 @@ contrastToggle.addEventListener("click", () => {
 let savedContrast = "normal";
 try { savedContrast = localStorage.getItem("contrast") || "normal"; } catch (e) {}
 setContrast(savedContrast);
+
+// =========================================================
+// MODO CLARO
+// =========================================================
+const themeToggle = document.getElementById("theme-toggle");
+const themeLabels = {
+  es: { on: "Cambiar a modo oscuro", off: "Cambiar a modo claro" },
+  en: { on: "Switch to dark mode", off: "Switch to light mode" }
+};
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  const lang = document.body.dataset.lang || "es";
+  const isLight = theme === "light";
+  themeToggle.setAttribute("aria-pressed", isLight ? "true" : "false");
+  themeToggle.setAttribute("aria-label", isLight ? themeLabels[lang].on : themeLabels[lang].off);
+  try { localStorage.setItem("theme", theme); } catch (e) {}
+}
+
+themeToggle.addEventListener("click", () => {
+  const next = document.body.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+});
+
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+applyTheme(savedTheme);
 
 // =========================================================
 // MOBILE NAV

@@ -77,7 +77,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-lang="es">
+<body data-lang="es" data-theme="dark">
 
 <header class="site-header">
   <div class="nav-wrap">
@@ -94,6 +94,10 @@
     </nav>
 
     <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo claro">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
       <button id="contrast-toggle" class="contrast-toggle" type="button" aria-pressed="false" aria-label="Activar alto contraste">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -175,7 +179,17 @@
       Técnico de sistemas y redes con formación adicional en desarrollo de videojuegos 3D. Me muevo
       con la misma soltura supervisando una red nacional de fibra que programando un proyecto en
       Unity o Unreal Engine. Honestidad, compañerismo y ganas de seguir aprendiendo, siempre.
+      La misma disciplina que exige mantener una red sin caídas es la que aplico depurando un
+      juego hasta que no falle.
     </p>
+
+    <div class="gh-activity">
+      <p class="gh-activity-label mono" data-i18n="about.gh_label">// actividad en GitHub</p>
+      <img class="gh-activity-img" src="https://ghchart.rshah.org/E4283C/APR909"
+           alt="Gráfico de contribuciones de GitHub de APR909" loading="lazy"
+           onerror="this.style.display='none'; document.getElementById('gh-fallback').style.display='block';">
+      <p id="gh-fallback" class="gh-activity-fallback hidden" data-i18n="about.gh_fallback">No se ha podido cargar el gráfico de GitHub ahora mismo.</p>
+    </div>
   </section>
 
   <!-- SKILLS -->

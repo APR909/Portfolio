@@ -27,6 +27,41 @@
   * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
 
+/* MODO CLARO — invierte el mismo set de variables que ya usa toda la web,
+   así que ningún componente necesita su propia versión clara */
+body[data-theme="light"] {
+  --beige-bg: #FAF7F2;
+  --beige-card: #FFFFFF;
+  --beige-card-2: #F1ECE4;
+  --ink: #1C1A18;
+  --ink-soft: #6B645C;
+  /* burgundy/brass se quedan igual — ya tienen contraste suficiente
+     sobre fondo claro y son el color de marca */
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--beige-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { color: var(--ink); border-color: rgba(255,255,255,0.28); }
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-sun { display: none; }
+body[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+body[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+body[data-theme="light"] .theme-toggle { border-color: rgba(0,0,0,0.14); }
+body[data-theme="light"] .theme-toggle:hover { border-color: rgba(0,0,0,0.3); }
+
+.hidden { display: none !important; }
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -40,6 +75,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 body::before {
@@ -121,10 +157,12 @@ img, svg { display: block; max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 11, 13, 0.88);
+  background: color-mix(in srgb, var(--beige-bg) 88%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
+body[data-theme="light"] .site-header { border-bottom-color: rgba(0,0,0,0.08); }
 
 .nav-wrap {
   max-width: var(--max-width);
@@ -367,10 +405,30 @@ img, svg { display: block; max-width: 100%; }
 .status-meta dt { font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.65; text-transform: lowercase; margin: 0; }
 .status-meta dd { margin: 0; font-size: 0.88rem; text-align: right; }
 
+/* the status panel keeps its own dark red-black fill in both themes, so
+   its text must stay light-colored even when --ink flips dark for the
+   rest of the page in light mode */
+body[data-theme="light"] .status-panel,
+body[data-theme="light"] .status-panel dd,
+body[data-theme="light"] .status-label {
+  color: #F3EFEA;
+}
+
 /* =========================================================
    ABOUT
    ========================================================= */
 .about .section-lead { font-size: 1.15rem; max-width: 720px; margin-bottom: 0; }
+
+.gh-activity {
+  margin-top: 32px;
+  background: var(--beige-card);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  max-width: 720px;
+}
+.gh-activity-label { color: var(--ink-soft); font-size: 0.78rem; margin: 0 0 12px; }
+.gh-activity-img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.gh-activity-fallback { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
 
 /* =========================================================
    SKILLS
