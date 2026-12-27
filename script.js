@@ -89,15 +89,15 @@ const translations = {
     "projects.p2.tag1": "Procesamiento de audio",
     "projects.p2.link": "Probar prototipo →",
 
-    "projects.p3.title": "Prop Hunt",
-    "projects.p3.desc": "Un escondite visto desde arriba: te disfrazas de un objeto de la sala para camuflarte entre los muebles reales, mientras alguien más intenta encontrarte.",
-    "projects.p3.tag1": "Vista cenital",
-    "projects.p3.link": "Probar prototipo →",
+    "projects.p3.title": "Vía Lab",
+    "projects.p3.desc": "Mapa ferroviario de España: vías de OpenStreetMap, posiciones recientes de Renfe, limitaciones de Adif e itinerarios programados de las últimas 24 horas.",
+    "projects.p3.tag1": "Datos abiertos",
+    "projects.p3.link": "Abrir la app →",
 
-    "projects.p4.title": "Hell's Hunt",
-    "projects.p4.desc": "Un Duck Hunt infernal: demonios voladores que hay que cazar antes de que escapen, con rondas cada vez más difíciles y munición limitada.",
-    "projects.p4.tag1": "Web Audio",
-    "projects.p4.link": "Probar prototipo →",
+    "projects.p4.title": "Onda Libre",
+    "projects.p4.desc": "Radio en directo con estética neón: emisoras españolas, favoritas, filtros por zona y un reproductor que funciona entero en el navegador.",
+    "projects.p4.tag1": "PWA",
+    "projects.p4.link": "Abrir la app →",
 
     "projects.p5.title": "Editor de Vídeo",
     "projects.p5.desc": "Un editor de vídeo que funciona entero en el navegador: importa varios clips, recórtalos, añade rótulos de texto y filtros de color, y exporta un vídeo nuevo — nada se sube a ningún servidor.",
@@ -199,15 +199,15 @@ const translations = {
     "projects.p2.tag1": "Audio processing",
     "projects.p2.link": "Try the prototype →",
 
-    "projects.p3.title": "Prop Hunt",
-    "projects.p3.desc": "A top-down hide-and-seek: disguise yourself as an object in the room to blend in with the real furniture, while someone else tries to find you.",
-    "projects.p3.tag1": "Top-down view",
-    "projects.p3.link": "Try the prototype →",
+    "projects.p3.title": "Vía Lab",
+    "projects.p3.desc": "A railway map of Spain: OpenStreetMap tracks, recent Renfe positions, Adif speed restrictions, and scheduled itineraries from the last 24 hours.",
+    "projects.p3.tag1": "Open data",
+    "projects.p3.link": "Open the app →",
 
-    "projects.p4.title": "Hell's Hunt",
-    "projects.p4.desc": "An infernal Duck Hunt: shoot down flying demons before they escape, with harder rounds and limited ammo.",
-    "projects.p4.tag1": "Web Audio",
-    "projects.p4.link": "Try the prototype →",
+    "projects.p4.title": "Onda Libre",
+    "projects.p4.desc": "Live radio with a neon look: Spanish stations, favourites, regional filters, and a player that runs entirely in the browser.",
+    "projects.p4.tag1": "PWA",
+    "projects.p4.link": "Open the app →",
 
     "projects.p5.title": "Video Editor",
     "projects.p5.desc": "A video editor that runs entirely in the browser: import multiple clips, trim them, add text overlays and color filters, and export a new video — nothing gets uploaded to any server.",
@@ -354,6 +354,62 @@ const observer = new IntersectionObserver(
 );
 
 revealTargets.forEach((el) => observer.observe(el));
+
+// =========================================================
+// PROJECT PREVIEW PAN
+// =========================================================
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document.querySelectorAll(".project-card-preview").forEach((card) => {
+  const preview = card.querySelector(".project-preview");
+  const track = card.querySelector(".project-preview-track");
+  const shotCount = track ? track.children.length : 0;
+  if (!preview || !track || shotCount < 2) return;
+
+  let index = 0;
+  let timer = null;
+
+  function showShot(nextIndex) {
+    index = nextIndex;
+    const frame = preview.clientHeight || 220;
+    track.style.transform = "translateY(" + (-index * frame) + "px)";
+  }
+
+  function stopPan() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    track.style.transition = "none";
+    showShot(0);
+    track.offsetHeight;
+    track.style.transition = "";
+  }
+
+  function startPan() {
+    if (reduceMotion.matches || timer) return;
+    timer = setInterval(() => {
+      showShot((index + 1) % shotCount);
+    }, 1500);
+  }
+
+  card.addEventListener("mouseenter", startPan);
+  card.addEventListener("mouseleave", stopPan);
+  card.addEventListener("focusin", startPan);
+  card.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget)) stopPan();
+  });
+
+  if (window.matchMedia("(hover: none)").matches) {
+    const panObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) startPan();
+        else stopPan();
+      });
+    }, { threshold: 0.45 });
+    panObserver.observe(card);
+  }
+});
 
 // =========================================================
 // FOOTER YEAR
