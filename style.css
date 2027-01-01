@@ -575,6 +575,10 @@ body[data-theme="light"] .status-label {
   align-items: start;
 }
 
+@media (min-width: 921px) {
+  .projects-grid { align-items: stretch; }
+}
+
 .project-card {
   background: var(--beige-card);
   border-radius: var(--radius-lg);
