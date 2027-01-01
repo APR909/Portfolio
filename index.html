@@ -62,6 +62,7 @@
 <meta property="og:title" content="Alejandro Provencio — Redes & Desarrollo">
 <meta property="og:description" content="Técnico de sistemas y redes con formación en desarrollo de videojuegos 3D. Entre routers, redes de fibra y motores de videojuego.">
 <meta property="og:image" content="https://apr909.github.io/Portfolio/assets/og-image.png">
+<meta property="og:image:alt" content="Alejandro Provencio — Redes y desarrollo">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
@@ -71,6 +72,7 @@
 <meta name="twitter:title" content="Alejandro Provencio — Redes & Desarrollo">
 <meta name="twitter:description" content="Técnico de sistemas y redes con formación en desarrollo de videojuegos 3D. Entre routers, redes de fibra y motores de videojuego.">
 <meta name="twitter:image" content="https://apr909.github.io/Portfolio/assets/og-image.png">
+<meta name="twitter:image:alt" content="Alejandro Provencio — Redes y desarrollo">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,13 +81,15 @@
 </head>
 <body data-lang="es" data-theme="dark">
 
+<a class="skip-link" href="#top" data-i18n="skip">Saltar al contenido</a>
+
 <header class="site-header">
   <div class="nav-wrap">
-    <a class="brand" href="#top" aria-label="Inicio">
+    <a class="brand" href="#top" aria-label="AP, inicio" data-i18n-aria-label="brand.home">
       <span class="brand-mark">AP</span>
     </a>
 
-    <nav class="main-nav" id="main-nav">
+    <nav class="main-nav" id="main-nav" aria-label="Principal" data-i18n-aria-label="nav.label">
       <a href="#about" data-i18n="nav.about">Sobre mí</a>
       <a href="#skills" data-i18n="nav.skills">Habilidades</a>
       <a href="#journey" data-i18n="nav.journey">Trayectoria</a>
@@ -104,19 +108,19 @@
           <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
         </svg>
       </button>
-      <button id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma / Switch language">
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="ES / EN, cambiar idioma" data-i18n-aria-label="lang.toggle">
         <span class="lang-opt" data-lang-opt="es">ES</span>
         <span class="lang-sep">/</span>
         <span class="lang-opt" data-lang-opt="en">EN</span>
       </button>
-      <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero">
@@ -165,7 +169,7 @@
       </div>
 
       <div class="hero-visual">
-        <img class="hero-portrait" src="assets/portrait.png" width="573" height="717" alt="Retrato de Alejandro Provencio">
+        <img class="hero-portrait" src="assets/portrait.png" width="573" height="717" alt="Retrato de Alejandro Provencio" fetchpriority="high" decoding="async">
         <span class="photo-credit mono">Foto: Salvador Ruiz</span>
       </div>
     </div>
@@ -186,7 +190,7 @@
     <div class="gh-activity">
       <p class="gh-activity-label mono" data-i18n="about.gh_label">// actividad en GitHub</p>
       <img class="gh-activity-img" src="https://ghchart.rshah.org/E4283C/APR909"
-           alt="Gráfico de contribuciones de GitHub de APR909" loading="lazy"
+           alt="Gráfico de contribuciones de GitHub de APR909" width="663" height="104" loading="lazy" decoding="async"
            onerror="this.style.display='none'; document.getElementById('gh-fallback').style.display='block';">
       <p id="gh-fallback" class="gh-activity-fallback hidden" data-i18n="about.gh_fallback">No se ha podido cargar el gráfico de GitHub ahora mismo.</p>
     </div>
@@ -344,12 +348,12 @@
       </article>
 
       <article class="project-card project-card-preview">
-        <div class="project-preview" aria-hidden="true">
+        <div class="project-preview">
           <div class="project-preview-track">
-            <img src="assets/projects/vialab/01-mapa.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/vialab/02-madrid.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/vialab/03-itinerarios.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/vialab/04-viaje.jpg" alt="" width="1100" height="688" loading="lazy">
+            <img src="assets/projects/vialab/01-mapa.jpg" alt="Vía Lab: mapa ferroviario de España" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p3.shot1">
+            <img src="assets/projects/vialab/02-madrid.jpg" alt="Vía Lab: vista de Madrid" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p3.shot2">
+            <img src="assets/projects/vialab/03-itinerarios.jpg" alt="Vía Lab: itinerarios programados" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p3.shot3">
+            <img src="assets/projects/vialab/04-viaje.jpg" alt="Vía Lab: detalle de un viaje" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p3.shot4">
           </div>
         </div>
         <div class="project-card-body">
@@ -366,13 +370,13 @@
       </article>
 
       <article class="project-card project-card-preview">
-        <div class="project-preview" aria-hidden="true">
+        <div class="project-preview">
           <div class="project-preview-track">
-            <img src="assets/projects/ondalibre/01-inicio.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/ondalibre/02-catalogo.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/ondalibre/03-reproductor.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/ondalibre/04-granada.jpg" alt="" width="1100" height="688" loading="lazy">
-            <img src="assets/projects/ondalibre/05-claro.jpg" alt="" width="1100" height="688" loading="lazy">
+            <img src="assets/projects/ondalibre/01-inicio.jpg" alt="Onda Libre: pantalla de inicio" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p4.shot1">
+            <img src="assets/projects/ondalibre/02-catalogo.jpg" alt="Onda Libre: catálogo de emisoras" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p4.shot2">
+            <img src="assets/projects/ondalibre/03-reproductor.jpg" alt="Onda Libre: reproductor en directo" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p4.shot3">
+            <img src="assets/projects/ondalibre/04-granada.jpg" alt="Onda Libre: emisoras de Granada" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p4.shot4">
+            <img src="assets/projects/ondalibre/05-claro.jpg" alt="Onda Libre: tema claro" width="1100" height="688" loading="lazy" decoding="async" data-i18n-alt="projects.p4.shot5">
           </div>
         </div>
         <div class="project-card-body">
@@ -468,7 +472,7 @@
   <p class="mono">© <span id="year"></span> Alejandro Provencio — <span data-i18n="footer.line">construido con HTML, CSS y JS</span></p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4a35b8726b5447ab8ff40711d4bd956"}'></script>
 </body>
 </html>
