@@ -3,6 +3,13 @@
 // =========================================================
 const translations = {
   es: {
+    "skip": "Saltar al contenido",
+    "brand.home": "AP, inicio",
+    "nav.label": "Principal",
+    "nav.open": "Abrir menú",
+    "nav.close": "Cerrar menú",
+    "lang.toggle": "ES / EN, cambiar idioma",
+
     "nav.about": "Sobre mí",
     "nav.skills": "Habilidades",
     "nav.journey": "Trayectoria",
@@ -93,11 +100,20 @@ const translations = {
     "projects.p3.desc": "Mapa ferroviario de España: vías de OpenStreetMap, posiciones recientes de Renfe, limitaciones de Adif e itinerarios programados de las últimas 24 horas.",
     "projects.p3.tag1": "Datos abiertos",
     "projects.p3.link": "Abrir la app →",
+    "projects.p3.shot1": "Vía Lab: mapa ferroviario de España",
+    "projects.p3.shot2": "Vía Lab: vista de Madrid",
+    "projects.p3.shot3": "Vía Lab: itinerarios programados",
+    "projects.p3.shot4": "Vía Lab: detalle de un viaje",
 
     "projects.p4.title": "Onda Libre",
     "projects.p4.desc": "Radio en directo con estética neón: emisoras españolas, favoritas, filtros por zona y un reproductor que funciona entero en el navegador.",
     "projects.p4.tag1": "PWA",
     "projects.p4.link": "Abrir la app →",
+    "projects.p4.shot1": "Onda Libre: pantalla de inicio",
+    "projects.p4.shot2": "Onda Libre: catálogo de emisoras",
+    "projects.p4.shot3": "Onda Libre: reproductor en directo",
+    "projects.p4.shot4": "Onda Libre: emisoras de Granada",
+    "projects.p4.shot5": "Onda Libre: tema claro",
 
     "projects.p5.title": "Editor de Vídeo",
     "projects.p5.desc": "Un editor de vídeo que funciona entero en el navegador: importa varios clips, recórtalos, añade rótulos de texto y filtros de color, y exporta un vídeo nuevo — nada se sube a ningún servidor.",
@@ -113,6 +129,13 @@ const translations = {
   },
 
   en: {
+    "skip": "Skip to content",
+    "brand.home": "AP, home",
+    "nav.label": "Primary",
+    "nav.open": "Open menu",
+    "nav.close": "Close menu",
+    "lang.toggle": "ES / EN, switch language",
+
     "nav.about": "About",
     "nav.skills": "Skills",
     "nav.journey": "Journey",
@@ -203,11 +226,20 @@ const translations = {
     "projects.p3.desc": "A railway map of Spain: OpenStreetMap tracks, recent Renfe positions, Adif speed restrictions, and scheduled itineraries from the last 24 hours.",
     "projects.p3.tag1": "Open data",
     "projects.p3.link": "Open the app →",
+    "projects.p3.shot1": "Vía Lab: railway map of Spain",
+    "projects.p3.shot2": "Vía Lab: Madrid view",
+    "projects.p3.shot3": "Vía Lab: scheduled itineraries",
+    "projects.p3.shot4": "Vía Lab: trip detail",
 
     "projects.p4.title": "Onda Libre",
     "projects.p4.desc": "Live radio with a neon look: Spanish stations, favourites, regional filters, and a player that runs entirely in the browser.",
     "projects.p4.tag1": "PWA",
     "projects.p4.link": "Open the app →",
+    "projects.p4.shot1": "Onda Libre: home screen",
+    "projects.p4.shot2": "Onda Libre: station catalogue",
+    "projects.p4.shot3": "Onda Libre: live player",
+    "projects.p4.shot4": "Onda Libre: Granada stations",
+    "projects.p4.shot5": "Onda Libre: light theme",
 
     "projects.p5.title": "Video Editor",
     "projects.p5.desc": "A video editor that runs entirely in the browser: import multiple clips, trim them, add text overlays and color filters, and export a new video — nothing gets uploaded to any server.",
@@ -237,6 +269,20 @@ function applyLang(lang) {
     }
   });
 
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria-label");
+    if (translations[lang] && translations[lang][key]) {
+      el.setAttribute("aria-label", translations[lang][key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (translations[lang] && translations[lang][key]) {
+      el.setAttribute("alt", translations[lang][key]);
+    }
+  });
+
   document.querySelectorAll("[data-lang-opt]").forEach((el) => {
     el.classList.toggle("active", el.getAttribute("data-lang-opt") === lang);
   });
@@ -251,6 +297,7 @@ langToggle.addEventListener("click", () => {
   const next = document.body.dataset.lang === "es" ? "en" : "es";
   applyLang(next);
   applyContrastLabel();
+  applyBurgerLabel();
 });
 
 applyLang(document.body.dataset.lang || "es");
@@ -319,18 +366,58 @@ applyTheme(savedTheme);
 // =========================================================
 const burger = document.getElementById("nav-burger");
 const mainNav = document.getElementById("main-nav");
+const mobileNavQuery = window.matchMedia("(max-width: 720px)");
+
+function applyBurgerLabel() {
+  const lang = document.body.dataset.lang || "es";
+  const isOpen = burger.getAttribute("aria-expanded") === "true";
+  const labels = translations[lang] || translations.es;
+  burger.setAttribute("aria-label", isOpen ? labels["nav.close"] : labels["nav.open"]);
+}
+
+function setNavOpen(isOpen) {
+  mainNav.classList.toggle("is-open", isOpen);
+  burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  applyBurgerLabel();
+  if (mobileNavQuery.matches) {
+    mainNav.toggleAttribute("inert", !isOpen);
+  } else {
+    mainNav.removeAttribute("inert");
+  }
+}
 
 burger.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("is-open");
-  burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  setNavOpen(!mainNav.classList.contains("is-open"));
 });
 
 mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", () => setNavOpen(false));
 });
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+    setNavOpen(false);
+    burger.focus();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (!mainNav.classList.contains("is-open")) return;
+  if (mainNav.contains(event.target) || burger.contains(event.target)) return;
+  setNavOpen(false);
+});
+
+function syncNavInert() {
+  if (mobileNavQuery.matches) {
+    mainNav.toggleAttribute("inert", !mainNav.classList.contains("is-open"));
+  } else {
+    mainNav.removeAttribute("inert");
+    if (mainNav.classList.contains("is-open")) setNavOpen(false);
+  }
+}
+
+mobileNavQuery.addEventListener("change", syncNavInert);
+syncNavInert();
 
 // =========================================================
 // SCROLL REVEAL
@@ -339,21 +426,23 @@ const revealTargets = document.querySelectorAll(
   ".section, .project-card, .timeline-item"
 );
 
-revealTargets.forEach((el) => el.classList.add("reveal"));
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  revealTargets.forEach((el) => el.classList.add("reveal"));
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-revealTargets.forEach((el) => observer.observe(el));
+  revealTargets.forEach((el) => observer.observe(el));
+}
 
 // =========================================================
 // PROJECT PREVIEW PAN
