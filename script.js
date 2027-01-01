@@ -475,8 +475,11 @@ document.querySelectorAll(".project-card-preview").forEach((card) => {
     track.style.transition = "";
   }
 
-  function startPan() {
-    if (reduceMotion.matches || timer) return;
+  function startPan(event) {
+    // Let users browse screenshots on hover or focus even with reduced motion.
+    // CSS removes the sliding transition in that case.
+    const interactive = event && (event.type === "mouseenter" || event.type === "focusin");
+    if ((reduceMotion.matches && !interactive) || timer) return;
     timer = setInterval(() => {
       showShot((index + 1) % shotCount);
     }, 1500);
@@ -486,7 +489,7 @@ document.querySelectorAll(".project-card-preview").forEach((card) => {
   card.addEventListener("mouseleave", stopPan);
   card.addEventListener("focusin", startPan);
   card.addEventListener("focusout", (event) => {
-    if (!card.contains(event.relatedTarget)) stopPan();
+    if (!card.contains(event.relatedTarget) && !card.matches(":hover")) stopPan();
   });
 
   if (window.matchMedia("(hover: none)").matches) {
